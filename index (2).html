@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Čistý Domov | Profesionální úklidové služby</title>
+    
+    <!-- Tailwind CSS pro moderní a responzivní design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurace barev a fontu pro Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Akcentní tyrkysová
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Vlastní drobné úpravy pro posuvník v kalkulačce -->
+    <style>
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0d9488;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- 1. HLAVIČKA A NAVIGACE -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-sky-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900">Čistý <span class="text-brand-600">Domov</span></span>
+                </a>
+
+                <!-- Desktop Navigace -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#sluzby" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Služby</a>
+                    <a href="#kalkulacka" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Ceník & Kalkulačka</a>
+                    <a href="#o-nas" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">O nás</a>
+                    <a href="#kontakt" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-700 transition-all shadow-sm hover:shadow-md shadow-brand-500/20">
+                        Objednat úklid
+                    </a>
+                </nav>
+
+                <!-- Mobilní menu tlačítko -->
+                <button id="mobile-menu-btn" aria-label="Otevřít menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobilní menu rozbalovací -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#sluzby" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Služby</a>
+            <a href="#kalkulacka" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Ceník & Kalkulačka</a>
+            <a href="#o-nas" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">O nás</a>
+            <a href="#kontakt" class="block px-3 py-2.5 mt-2 text-center rounded-xl text-base font-semibold text-white bg-brand-600 hover:bg-brand-700">Objednat úklid</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. ÚVODNÍ SEKCE (HERO) -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-slate-50 pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <!-- Dekorativní pozadí -->
+            <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-brand-100/60 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-80 h-80 bg-sky-100/80 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    Spolehlivý úklid domácností i firem
+                </span>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
+                    Vraťte se do <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-sky-500">dokonale čistého</span> a svěžího domova
+                </h1>
+                
+                <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    Šetřete svůj volný čas a nechte úklid na nás. Používáme šetrné ekologické prostředky, máme pojištěný tým a garantujeme 100% spokojenost.
+                </p>
+                
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#kontakt" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-600 text-white font-semibold text-base hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/25 hover:-translate-y-0.5">
+                        Objednat úklid nezávazně
+                    </a>
+                    <a href="#kalkulacka" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-slate-700 border border-slate-200 font-semibold text-base hover:bg-slate-50 hover:border-slate-300 transition-all">
+                        Spočítat cenu úklidu
+                    </a>
+                </div>
+
+                <!-- Rychlé benefity pod tlačítky -->
+                <div class="mt-14 pt-8 border-t border-slate-200/70 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto text-sm text-slate-600">
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Ekologické prostředky v ceně</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Pojištění odpovědnosti do 5 mil. Kč</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Ověření a pečliví pracovníci</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEKCE SLUŽBY -->
+        <section id="sluzby" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Naše úklidové služby</h2>
+                    <p class="mt-4 text-slate-600 text-lg">Ať potřebujete pravidelnou péči o byt nebo důkladný jednorázový úklid, přizpůsobíme se přesně vašim přáním.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Karta 1 -->
+                    <div class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-brand-100 hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Úklid domácností</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Pravidelný i jednorázový úklid bytů a domů. Vysávání, vytírání, utírání prachu, kompletní péče o koupelnu i kuchyň.</p>
+                    </div>
+
+                    <!-- Karta 2 -->
+                    <div class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-brand-100 hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Úklid kanceláří</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Čisté pracovní prostředí pro váš tým i klienty. Diskrétní úklid mimo pracovní dobu podle individuálního harmonogramu.</p>
+                    </div>
+
+                    <!-- Karta 3 -->
+                    <div class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-brand-100 hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm0 6h16M12 4v16"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Mytí oken</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Dokonalý lesk bez šmouh. Mytí okenních tabulí, rámů, parapetů, francouzských oken, zimních zahrad i žaluzií.</p>
+                    </div>
+
+                    <!-- Karta 4 -->
+                    <div class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-brand-100 hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Generální úklid</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Hloubková očista celého prostoru včetně vnitřku spotřebičů, odmaštění kuchyně, rekonstrukcí nebo před stěhováním.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERAKTIVNÍ KALKULAČKA CENY -->
+        <section id="kalkulacka" class="py-20 bg-gradient-to-b from-slate-50 to-sky-50/60">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Orientační kalkulačka ceny</h2>
+                    <p class="mt-4 text-slate-600 text-lg">Spočítejte si předběžnou cenu úklidu během několika vteřin. Žádné skryté poplatky.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Levá část: Nastavení -->
+                        <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+                            <!-- Typ úklidu -->
+                            <div>
+                                <label for="calc-type" class="block text-sm font-semibold text-slate-900 mb-3">1. Vyberte typ úklidu</label>
+                                <select id="calc-type" class="w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-800 font-medium focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none border transition-all">
+                                    <option value="domacnost" data-rate="28">Běžný úklid domácnosti (28 Kč / m²)</option>
+                                    <option value="kancelar" data-rate="25">Úklid kanceláře (25 Kč / m²)</option>
+                                    <option value="generalni" data-rate="45">Generální úklid (45 Kč / m²)</option>
+                                    <option value="po_rekonstrukci" data-rate="60">Úklid po rekonstrukci (60 Kč / m²)</option>
+                                </select>
+                            </div>
+
+                            <!-- Velikost prostoru -->
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label for="calc-area" class="text-sm font-semibold text-slate-900">2. Velikost prostoru</label>
+                                    <span class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm"><span id="area-value">65</span> m²</span>
+                                </div>
+                                <input id="calc-area" type="range" min="20" max="250" step="5" value="65" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-xs text-slate-400 mt-2">
+                                    <span>20 m²</span>
+                                    <span>100 m²</span>
+                                    <span>180 m²</span>
+                                    <span>250 m²</span>
+                                </div>
+                            </div>
+
+                            <!-- Příplatkové služby -->
+                            <div>
+                                <p class="text-sm font-semibold text-slate-900 mb-3">3. Doplňkové služby (volitelné)</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 cursor-pointer transition-all">
+                                        <input type="checkbox" class="calc-addon mt-1 w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500" data-price="650" data-name="Mytí oken">
+                                        <div class="text-sm">
+                                            <span class="font-semibold text-slate-800 block">Mytí oken</span>
+                                            <span class="text-slate-500">+ 650 Kč</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 cursor-pointer transition-all">
+                                        <input type="checkbox" class="calc-addon mt-1 w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500" data-price="850" data-name="Tepování sedačky">
+                                        <div class="text-sm">
+                                            <span class="font-semibold text-slate-800 block">Tepování sedačky</span>
+                                            <span class="text-slate-500">+ 850 Kč</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 cursor-pointer transition-all">
+                                        <input type="checkbox" class="calc-addon mt-1 w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500" data-price="450" data-name="Mytí trouby a lednice">
+                                        <div class="text-sm">
+                                            <span class="font-semibold text-slate-800 block">Trouba a lednice</span>
+                                            <span class="text-slate-500">+ 450 Kč</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 cursor-pointer transition-all">
+                                        <input type="checkbox" class="calc-addon mt-1 w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500" data-price="350" data-name="Žehlení prádla (1 hod)">
+                                        <div class="text-sm">
+                                            <span class="font-semibold text-slate-800 block">Žehlení (1 hod)</span>
+                                            <span class="text-slate-500">+ 350 Kč</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pravá část: Výsledek -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-brand-600 to-teal-700 text-white p-8 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <p class="text-brand-100 text-sm font-medium uppercase tracking-wider">Odhadovaná cena celkem</p>
+                                <div class="mt-4 flex items-baseline gap-2">
+                                    <span id="total-price" class="text-5xl sm:text-6xl font-bold tracking-tight">1 820</span>
+                                    <span class="text-2xl font-medium text-brand-100">Kč</span>
+                                </div>
+                                <p class="mt-3 text-sm text-brand-100/90 leading-relaxed">
+                                    Cena zahrnuje práci, veškeré profesionální ekologické prostředky i dopravu v rámci města.
+                                </p>
+
+                                <div class="mt-8 pt-6 border-t border-white/20 space-y-3 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-brand-100">Základní úklid:</span>
+                                        <span id="base-price-summary" class="font-semibold">1 820 Kč</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-brand-100">Doplňkové služby:</span>
+                                        <span id="addons-price-summary" class="font-semibold">0 Kč</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="transfer-to-form-btn" type="button" class="mt-8 w-full py-4 px-6 rounded-xl bg-white text-brand-700 font-bold text-base hover:bg-brand-50 transition-all shadow-lg hover:-translate-y-0.5">
+                                Poptat za tuto cenu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SEKCE O NÁS (Stručná důvěryhodnost) -->
+        <section id="o-nas" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">O nás</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">Úklid děláme srdcem, pečlivě a bez kompromisů</h2>
+                        <p class="mt-6 text-slate-600 text-lg leading-relaxed">
+                            Jsme lokální úklidová firma, která si zakládá na osobním přístupu a důvěře. Každý člen našeho týmu prochází důkladným zaškolením a kontrolou bezúhonnosti, abyste se mohli cítit naprosto bezpečně.
+                        </p>
+                        <div class="mt-8 grid grid-cols-2 gap-6">
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-3xl font-bold text-brand-600">500+</div>
+                                <div class="text-sm text-slate-600 mt-1">Spokojených domácností</div>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-3xl font-bold text-brand-600">4.9 / 5</div>
+                                <div class="text-sm text-slate-600 mt-1">Průměrné hodnocení</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50 rounded-3xl p-8 sm:p-10 border border-sky-100 space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-white text-brand-600 flex items-center justify-center shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Dochvilnost a flexibilita</h3>
+                                <p class="text-sm text-slate-600 mt-1">Chodíme přesně na čas. Termín snadno přizpůsobíme vašemu rozvrhu.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-white text-brand-600 flex items-center justify-center shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Šetrné k dětem i mazlíčkům</h3>
+                                <p class="text-sm text-slate-600 mt-1">Používáme výhradně certifikovanou a biologicky odbouratelnou chemii.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-white text-brand-600 flex items-center justify-center shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Garance spokojenosti</h3>
+                                <p class="text-sm text-slate-600 mt-1">Pokud byste našli jakýkoliv nedostatek, do 24 hodin jej zdarma napravíme.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KONTAKTNÍ FORMULÁŘ -->
+        <section id="kontakt" class="py-20 bg-slate-50 border-t border-slate-100">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Nezávazná poptávka úklidu</h2>
+                    <p class="mt-4 text-slate-600 text-lg">Zanechte nám kontakt a my se vám ozveme do 24 hodin s přesným termínem.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 p-8 sm:p-10">
+                    <!-- Potvrzovací zpráva (zobrazí se po odeslání) -->
+                    <div id="form-success" class="hidden text-center py-8">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Děkujeme za vaši poptávku!</h3>
+                        <p class="mt-2 text-slate-600">Vaše zpráva byla úspěšně přijata. Ozveme se vám co nejdříve na uvedený telefon nebo e-mail.</p>
+                        <button id="new-inquiry-btn" type="button" class="mt-6 px-6 py-2.5 rounded-xl bg-brand-50 text-brand-700 font-semibold hover:bg-brand-100 transition-colors">
+                            Odeslat další poptávku
+                        </button>
+                    </div>
+
+                    <!-- Formulář -->
+                    <form id="contact-form" novalidate class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">Jméno a příjmení *</label>
+                                <input type="text" id="name" name="name" required placeholder="Jan Novák" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all">
+                                <p class="error-msg hidden text-xs text-red-500 mt-1.5">Zadejte prosím své jméno.</p>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-2">Telefon *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+420 777 123 456" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all">
+                                <p class="error-msg hidden text-xs text-red-500 mt-1.5">Zadejte prosím platné telefonní číslo.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">E-mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="jan.novak@email.cz" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all">
+                            <p class="error-msg hidden text-xs text-red-500 mt-1.5">Zadejte prosím platnou e-mailovou adresu.</p>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">Poznámka / detaily úklidu</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Např. preferovaný den, adresa nebo specifické požadavky..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-brand-600 text-white font-bold text-base hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/20 hover:-translate-y-0.5">
+                            Odeslat nezávaznou poptávku
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. PATIČKA -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <span class="text-xl font-bold text-white tracking-tight">Čistý <span class="text-brand-500">Domov</span></span>
+                    <p class="mt-3 text-sm leading-relaxed">Profesionální úklidové služby pro vaši domácnost i kancelář. Rychle, spolehlivě a ekologicky.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-3">Kontakt</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>E-mail: <a href="mailto:info@cistydomov-uklid.cz" class="hover:text-brand-400 transition-colors">info@cistydomov-uklid.cz</a></li>
+                        <li>Telefon: <a href="tel:+420777123456" class="hover:text-brand-400 transition-colors">+420 777 123 456</a></li>
+                        <li>Otevírací doba: Po–Ne 7:00 – 20:00</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-3">Rychlé odkazy</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#sluzby" class="hover:text-brand-400 transition-colors">Naše služby</a></li>
+                        <li><a href="#kalkulacka" class="hover:text-brand-400 transition-colors">Kalkulačka ceny</a></li>
+                        <li><a href="#kontakt" class="hover:text-brand-400 transition-colors">Objednat úklid</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-sm text-slate-500">
+                &copy; <span id="current-year"></span> Čistý Domov. Všechna práva vyhrazena.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Aktuální rok v patičce
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Mobilní menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Zavřít mobilní menu po kliknutí na odkaz
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. Interaktivní kalkulačka ceny
+            const calcType = document.getElementById('calc-type');
+            const calcArea = document.getElementById('calc-area');
+            const areaValue = document.getElementById('area-value');
+            const addons = document.querySelectorAll('.calc-addon');
+            const totalPriceEl = document.getElementById('total-price');
+            const basePriceSummary = document.getElementById('base-price-summary');
+            const addonsPriceSummary = document.getElementById('addons-price-summary');
+            const transferBtn = document.getElementById('transfer-to-form-btn');
+            const messageInput = document.getElementById('message');
+
+            function formatPrice(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            }
+
+            function calculatePrice() {
+                const selectedOption = calcType.options[calcType.selectedIndex];
+                const rate = parseInt(selectedOption.getAttribute('data-rate'), 10);
+                const area = parseInt(calcArea.value, 10);
+
+                areaValue.textContent = area;
+
+                const basePrice = rate * area;
+                let addonsPrice = 0;
+
+                addons.forEach(addon => {
+                    if (addon.checked) {
+                        addonsPrice += parseInt(addon.getAttribute('data-price'), 10);
+                    }
+                });
+
+                const total = basePrice + addonsPrice;
+
+                basePriceSummary.textContent = `${formatPrice(basePrice)} Kč`;
+                addonsPriceSummary.textContent = `${formatPrice(addonsPrice)} Kč`;
+                totalPriceEl.textContent = formatPrice(total);
+
+                return {
+                    typeName: selectedOption.text.split(' (')[0],
+                    area,
+                    total,
+                    selectedAddons: Array.from(addons)
+                        .filter(a => a.checked)
+                        .map(a => a.getAttribute('data-name'))
+                };
+            }
+
+            calcType.addEventListener('change', calculatePrice);
+            calcArea.addEventListener('input', calculatePrice);
+            addons.forEach(addon => addon.addEventListener('change', calculatePrice));
+
+            // Inicializace výpočtu při načtení
+            calculatePrice();
+
+            // Přenos dat z kalkulačky do kontaktního formuláře
+            transferBtn.addEventListener('click', () => {
+                const data = calculatePrice();
+                const addonsText = data.selectedAddons.length > 0 
+                    ? `\nPříplatky: ${data.selectedAddons.join(', ')}` 
+                    : '';
+                
+                messageInput.value = `Dobrý den, mám zájem o: ${data.typeName} (${data.area} m²).${addonsText}\nOrientační cena z kalkulačky: ${formatPrice(data.total)} Kč.`;
+                
+                document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => document.getElementById('name').focus(), 600);
+            });
+
+            // 4. Validace a odeslání kontaktního formuláře
+            const contactForm = document.getElementById('contact-form');
+            const formSuccess = document.getElementById('form-success');
+            const newInquiryBtn = document.getElementById('new-inquiry-btn');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                const nameInput = document.getElementById('name');
+                const phoneInput = document.getElementById('phone');
+                const emailInput = document.getElementById('email');
+
+                // Pomocná funkce pro zobrazení/skrytí chyby
+                function setError(input, condition) {
+                    const errorMsg = input.parentElement.querySelector('.error-msg');
+                    if (condition) {
+                        input.classList.add('border-red-400', 'focus:border-red-500');
+                        input.classList.remove('border-slate-200');
+                        errorMsg.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('border-red-400', 'focus:border-red-500');
+                        input.classList.add('border-slate-200');
+                        errorMsg.classList.add('hidden');
+                    }
+                }
+
+                // Kontrola polí
+                setError(nameInput, nameInput.value.trim().length < 2);
+                setError(phoneInput, phoneInput.value.trim().length < 6);
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                setError(emailInput, !emailRegex.test(emailInput.value.trim()));
+
+                if (isValid) {
+                    contactForm.classList.add('hidden');
+                    formSuccess.classList.remove('hidden');
+                    contactForm.reset();
+                }
+            });
+
+            // Tlačítko pro návrat k formuláři
+            newInquiryBtn.addEventListener('click', () => {
+                formSuccess.classList.add('hidden');
+                contactForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
